@@ -1137,4 +1137,36 @@ body.customer-mode .customer-hero { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .customer-hero-art > span { animation: none; }
   .customer-product-card:hover { transform: none; }
+
+.brand-mark img,
+.assistant-logo,
+.auth-brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    visibility: visible;
+    opacity: 1;
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.assistant-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.auth-brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+  
 }
