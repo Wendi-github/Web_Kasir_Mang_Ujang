@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "publicProducts": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'bTrMhcXBLoPbghy6fRTCh9xGrUX2'",
+      "$productId": {
+        ".validate": "newData.hasChildren(['id', 'name', 'category', 'price', 'stock', 'emoji', 'glow']) && newData.child('id').val() === $productId && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('category').val() === 'Makanan' || newData.child('category').val() === 'Minuman' || newData.child('category').val() === 'Camilan') && newData.child('price').isNumber() && newData.child('price').val() >= 1 && newData.child('stock').isNumber() && newData.child('stock').val() >= 0 && newData.child('emoji').isString() && newData.child('glow').isString() && (!newData.child('imageUrl').exists() || (newData.child('imageUrl').isString() && newData.child('imageUrl').val().length <= 2048)) && (!newData.child('imagePath').exists() || (newData.child('imagePath').isString() && newData.child('imagePath').val().length <= 220))",
+        "imageUrl": {
+          ".validate": "newData.isString() && newData.val().matches(/^https:\\/\\/firebasestorage\\.googleapis\\.com\\/.{1,2040}$/)"
+        },
+        "imagePath": {
+          ".validate": "newData.isString() && newData.val().matches(/^products\\/[A-Za-z0-9_-]{1,100}\\/cover-[0-9]{10,16}\\.(jpg|png|webp)$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "adminWorkspace": {
+      ".read": "auth != null && auth.uid === 'bTrMhcXBLoPbghy6fRTCh9xGrUX2'",
+      ".write": "auth != null && auth.uid === 'bTrMhcXBLoPbghy6fRTCh9xGrUX2'"
+    },
+    "publicOrders": {
+      ".read": "auth != null && auth.uid === 'bTrMhcXBLoPbghy6fRTCh9xGrUX2'",
+      "$orderId": {
+        ".write": "(auth != null && auth.uid === 'bTrMhcXBLoPbghy6fRTCh9xGrUX2') || (auth == null && !data.exists() && newData.child('status').val() === 'pending')",
+        ".validate": "newData.hasChildren(['customerName', 'phone', 'notes', 'items', 'subtotal', 'createdAt', 'status']) && newData.child('customerName').isString() && newData.child('customerName').val().length > 0 && newData.child('customerName').val().length <= 80 && newData.child('phone').isString() && newData.child('phone').val().length >= 8 && newData.child('phone').val().length <= 30 && newData.child('notes').isString() && newData.child('notes').val().length <= 300 && newData.child('items').hasChildren() && newData.child('subtotal').isNumber() && newData.child('subtotal').val() >= 1 && newData.child('createdAt').isNumber() && newData.child('status').isString() && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'accepted' || newData.child('status').val() === 'completed' || newData.child('status').val() === 'cancelled')",
+        "items": {
+          "$itemIndex": {
+            ".validate": "$itemIndex.matches(/^(0|[1-9]|[12][0-9])$/) && newData.hasChildren(['id', 'name', 'price', 'quantity']) && newData.child('id').isString() && newData.child('id').val().length <= 100 && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && newData.child('price').isNumber() && newData.child('price').val() >= 1 && newData.child('quantity').isNumber() && newData.child('quantity').val() >= 1 && newData.child('quantity').val() <= 99",
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta name="description" content="Admin Kasir untuk Batagor & Siomay Bandung Mang Ujang Padaherang.">
+  <title>Admin Kasir — Ruang Kasir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mang-ujang-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Admin Kasir beranda">
+        <span class="brand-mark"><img src="assets/mang-ujang-logo.svg" alt=""></span>
+        <span class="brand-copy"><strong>ADMIN <span>KASIR</span></strong><small>MANG UJANG · PADAHERANG</small></span>
+      </a>
+      <div class="branch-card"><span class="branch-icon">⌖</span><span><small>LOKASI TOKO</small><strong>Mang Ujang • Padaherang</strong><small class="branch-region">Kab. Pangandaran • Jawa Barat</small></span><span class="branch-chevron">⌄</span></div>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Menu utama">
+        <button class="nav-link" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link active" data-view="kasir"><span class="nav-icon">⌗</span>Kasir <span class="nav-pill">POS</span></button>
+        <button class="nav-link" data-view="etalase3d"><span class="nav-icon">◈</span>Etalase 3D <span class="nav-pill">NEW</span></button>
+        <button class="nav-link" data-view="produk"><span class="nav-icon">◇</span>Produk &amp; stok</button>
+        <button class="nav-link" data-view="pelanggan"><span class="nav-icon">♙</span>Pelanggan</button>
+        <button class="nav-link" data-view="pengeluaran"><span class="nav-icon">−</span>Pengeluaran</button>
+        <button class="nav-link" data-view="laporan"><span class="nav-icon">▤</span>Laporan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><span class="upgrade-stars">✧</span><strong>Usaha makin maju.</strong><p>Semua aktivitas tokomu, dalam satu tempat.</p><span class="upgrade-line"></span></div>
+        <button class="profile-button" id="accountButton" aria-label="Pengaturan akun">
+          <span class="avatar" id="accountAvatar">F</span>
+          <span class="profile-copy"><strong id="accountName">Mode lokal</strong><small id="accountStatus">Mode lokal</small></span>
+          <span class="profile-dots">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button><div class="breadcrumb">Mang Ujang <span>/</span> <strong id="crumbLabel">Kasir</strong></div></div>
+        <div class="topbar-actions"><button class="button button-quiet customer-preview-button" id="customerPreviewButton" type="button" hidden>Menu pembeli</button><span class="open-status"><i></i> Toko buka</span><span class="top-divider"></span><span class="date-label" id="todayLabel"></span><span class="digital-clock" id="clockLabel" role="timer" aria-label="Jam digital">--:--:--</span><button class="icon-button notification-button" aria-label="Notifikasi">♧<i></i></button><button class="top-avatar" id="topAccountButton" aria-label="Pengaturan akun">F</button></div>
+      </header>
+      <div class="page-content">
+        <section class="view active" id="view-kasir">
+          <div class="page-heading cashier-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RUANG KASIR <span class="eyebrow-dot">·</span> <span id="transactionNumber">TRANSAKSI BARU</span></div><h1>Selamat datang, <span id="welcomeName">Kasir</span> <span class="wave">✦</span></h1><p>Siap melayani pelanggan hari ini? Yuk, mulai transaksi.</p></div><button class="button button-quiet" id="newOrderButton"><span>↻</span> Transaksi baru</button></div>
+          <div class="stats-row" id="statsRow">
+            <article class="stat-card"><span class="stat-icon gold-icon">↗</span><div class="stat-meta">PENJUALAN HARI INI</div><strong id="salesStat">Rp 0</strong><small>Dari transaksi tercatat</small><span class="stat-spark spark-gold"></span></article>
+            <article class="stat-card"><span class="stat-icon blue-icon">⌑</span><div class="stat-meta">TRANSAKSI HARI INI</div><strong id="transactionStat">0 transaksi</strong><small>Berhasil dibayar</small><span class="stat-spark spark-blue"></span></article>
+            <article class="stat-card"><span class="stat-icon green-icon">◇</span><div class="stat-meta">PRODUK TERJUAL</div><strong id="soldStat">0 item</strong><small>Dari transaksi hari ini</small><span class="stat-spark spark-green"></span></article>
+            <article class="stat-card"><span class="stat-icon purple-icon">✧</span><div class="stat-meta">RATA-RATA TRANSAKSI</div><strong id="averageStat">Rp 0</strong><small>Nilai transaksi hari ini</small><span class="stat-spark spark-purple"></span></article>
+          </div>
+
+          <section class="pos-layout" aria-label="Area transaksi kasir">
+            <div class="catalog-panel panel">
+              <div class="panel-heading"><div><span class="section-kicker">KATALOG PRODUK</span><h2>Pilih menu favorit</h2></div><button class="text-button" data-go="produk">Lihat semua <span>↗</span></button></div>
+              <div class="catalog-toolbar"><label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Cari nama produk..." autocomplete="off"><kbd>⌘ K</kbd></label><button class="filter-button" id="filterButton"><span>☷</span> Filter <span class="filter-chevron">⌄</span></button></div>
+              <div class="category-tabs" id="categoryTabs" aria-label="Kategori produk"></div>
+              <div class="product-grid" id="productGrid"></div>
+              <div class="catalog-footer"><span><span class="live-dot"></span> Stok diperbarui otomatis</span><span id="catalogCount">8 produk tersedia</span></div>
+            </div>
+
+            <aside class="order-panel panel">
+              <div class="order-heading"><div><span class="section-kicker">RINGKASAN</span><h2>Pesanan kamu <span class="order-count" id="cartCount">0</span></h2></div><button class="clear-cart" id="clearCart" aria-label="Kosongkan keranjang" title="Kosongkan keranjang">⌫</button></div>
+              <label class="order-customer"><span class="customer-icon">♙</span><select id="checkoutCustomer" aria-label="Pilih pelanggan"><option value="">Pelanggan umum</option></select></label>
+              <div class="cart-items" id="cartItems"><div class="empty-cart"><span class="empty-cart-icon">⌑</span><strong>Keranjang masih kosong</strong><small>Pilih produk untuk memulai transaksi</small></div></div>
+              <div class="order-summary"><div class="summary-line"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div><div class="summary-line"><span>Diskon <button class="discount-trigger" id="discountButton">+ Tambah</button></span><strong id="discountAmount">− Rp 0</strong></div><div class="summary-line"><span>Pajak (belum diatur)</span><strong id="taxAmount">Rp 0</strong></div><div class="summary-total"><span>Total pembayaran</span><strong id="totalAmount">Rp 0</strong></div></div>
+              <button class="button button-primary pay-button" id="payButton" disabled><span>Bayar sekarang</span><strong id="payButtonAmount">Rp 0</strong><span class="pay-arrow">→</span></button>
+              <div class="secure-note"><span>♧</span><span id="storageStatusText">Data tersimpan di browser ini</span></div>
+            </aside>
+          </section>
+          <div class="bottom-strip"><div class="bottom-insight"><span class="insight-icon">✧</span><span><strong>Ringkasan berdasarkan data tercatat.</strong> Penjualan dan pengeluaran dihitung dari transaksi di aplikasi.</span></div><button class="bottom-link" data-go="laporan">Lihat laporan hari ini <span>→</span></button></div>
+        </section>
+
+        <section class="view" id="view-dashboard">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IKHTISAR TOKO</div><h1>Dashboard <span class="wave">✦</span></h1><p>Batagor &amp; Siomay Bandung Mang Ujang Padaherang — mie ayam dan batagor di pusat Padaherang.</p></div><span class="date-chip">◷ <span id="dashboardDate"></span></span></div>
+          <div class="stats-row dashboard-stats">
+            <article class="stat-card"><span class="stat-icon gold-icon">↗</span><div class="stat-meta">PENJUALAN HARI INI</div><strong id="dashboardSales">Rp 0</strong><small>Dari transaksi tercatat</small><span class="stat-spark spark-gold"></span></article>
+            <article class="stat-card"><span class="stat-icon blue-icon">⌑</span><div class="stat-meta">TRANSAKSI HARI INI</div><strong id="dashboardTransactions">0 transaksi</strong><small>Berhasil dibayar</small><span class="stat-spark spark-blue"></span></article>
+            <article class="stat-card"><span class="stat-icon green-icon">◇</span><div class="stat-meta">STOK MENIPIS</div><strong id="dashboardLowStock">0 produk</strong><small>Stok kurang dari 10</small><span class="stat-spark spark-green"></span></article>
+            <article class="stat-card"><span class="stat-icon purple-icon">✧</span><div class="stat-meta">SISA SETELAH BIAYA</div><strong id="dashboardNet">Rp 0</strong><small>Penjualan − biaya tercatat</small><span class="stat-spark spark-purple"></span></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">PERFORMA TOKO</span><h2>Penjualan 7 hari terakhir</h2></div><span class="select-button">Data aktual</span></div><div class="chart-legend"><span><i class="legend-gold"></i> Penjualan tercatat</span></div><div class="chart-wrap"><div class="chart-y-labels"><span>Rp 0</span><span>Rp 0</span><span>Rp 0</span><span>Rp 0</span></div><svg class="sales-chart" viewBox="0 0 760 240" preserveAspectRatio="none" role="img" aria-label="Grafik penjualan 7 hari terakhir"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfb75b" stop-opacity=".22"/><stop offset="1" stop-color="#dfb75b" stop-opacity="0"/></linearGradient></defs><path class="chart-gridline" d="M0 25H760M0 84H760M0 143H760M0 202H760"/><path class="chart-area" d="M18 202L740 202H18Z"/><path class="chart-line" d="M18 202L740 202"/><g class="chart-points"></g><path class="last-week-line" d=""/></svg><div class="chart-x-labels"><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span></div></div></article>
+            <article class="panel best-sellers"><div class="panel-heading"><div><span class="section-kicker">FAVORIT PELANGGAN</span><h2>Produk terlaris</h2></div><button class="more-button" aria-label="Lainnya">•••</button></div><div id="bestSellerList"></div><button class="panel-bottom-link" data-go="produk">Semua produk <span>→</span></button></article>
+          </div>
+          <div class="location-grid">
+            <article class="panel weather-panel" aria-labelledby="weatherTitle">
+              <div class="weather-heading"><div><span class="section-kicker">CUACA LOKASI TOKO</span><h2 id="weatherTitle">Prakiraan cuaca hari ini</h2></div><button class="weather-refresh" id="weatherRefresh" type="button">↻ Perbarui</button></div>
+              <div class="weather-content">
+                <div class="weather-place"><span class="weather-place-icon">⌖</span><span><strong>Desa Padaherang</strong><small>Kecamatan Padaherang, Kabupaten Pangandaran, Jawa Barat, Indonesia</small></span></div>
+                <div class="weather-current"><span class="weather-icon" id="weatherIcon" aria-hidden="true">⛅</span><span><strong id="weatherTemperature">--°C</strong><small id="weatherCondition" aria-live="polite">Memuat prakiraan cuaca...</small><small id="weatherForecastTime">Waktu prakiraan akan ditampilkan di sini.</small></span></div>
+                <div class="weather-measures">
+                  <div><span>Kelembapan</span><strong id="weatherHumidity">—</strong></div>
+                  <div><span>Kecepatan angin</span><strong id="weatherWind">—</strong></div>
+                  <div><span>Arah angin</span><strong id="weatherWindDirection">—</strong></div>
+                  <div><span>Tutupan awan</span><strong id="weatherCloudCover">—</strong></div>
+                </div>
+              </div>
+              <div class="weather-footer"><small id="weatherUpdated">Prakiraan dimuat dari layanan BMKG.</small><a href="https://www.bmkg.go.id/data/prakiraan-cuaca" target="_blank" rel="noopener noreferrer">Sumber prakiraan: BMKG ↗</a></div>
+            </article>
+            <article class="panel map-panel" aria-labelledby="storeMapTitle">
+              <div class="map-heading">
+                <div><span class="section-kicker">ARAH KE TOKO</span><h2 id="storeMapTitle">Lokasi Mang Ujang</h2><p>Padaherang · titik peta yang dibagikan</p></div>
+                <span class="map-heading-icon" aria-hidden="true">⌖</span>
+              </div>
+              <div class="map-frame">
+                <iframe title="Google Maps — area Padaherang" src="https://maps.google.com/maps?q=-7.5474042%2C108.6737695&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <a class="map-frame-link" href="https://www.google.com/maps/@-7.5474042,108.6737695,14z" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+              </div>
+              <div class="map-details">
+                <small>Pin mengikuti tautan peta yang dibagikan dan belum dipastikan sebagai alamat persis toko.</small>
+                <div class="map-actions">
+                  <a class="map-open-link" href="https://www.google.com/maps/@-7.5474042,108.6737695,14z" target="_blank" rel="noopener noreferrer">Lihat peta ↗</a>
+                  <a class="map-open-link map-route-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.5474042%2C108.6737695" target="_blank" rel="noopener noreferrer">Petunjuk arah ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><span class="section-kicker">AKTIVITAS TERBARU</span><h2>Transaksi terakhir</h2></div><button class="text-button" data-go="laporan">Lihat semua <span>↗</span></button></div><div class="table-wrap"><table><thead><tr><th>NO. TRANSAKSI</th><th>WAKTU</th><th>PELANGGAN</th><th>ITEM</th><th>PEMBAYARAN</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="recentTransactions"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-produk">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> INVENTARIS</div><h1>Produk <span class="wave">✦</span></h1><p>Tambah produk, ubah harga, atur stok, atau hapus produk dari inventaris.</p></div><button class="button button-primary" id="addProductButton">＋ Tambah produk</button></div>
+          <div class="stats-row"><article class="stat-card"><span class="stat-icon gold-icon">◇</span><div class="stat-meta">TOTAL PRODUK</div><strong id="productTotal">0 produk</strong><small>Produk aktif</small></article><article class="stat-card"><span class="stat-icon green-icon">✓</span><div class="stat-meta">STOK TERSEDIA</div><strong id="stockTotal">0 item</strong><small>Di semua kategori</small></article><article class="stat-card"><span class="stat-icon purple-icon">⌘</span><div class="stat-meta">KATEGORI</div><strong id="categoryTotal">0 kategori</strong><small>Kategori terpakai</small></article><article class="stat-card"><span class="stat-icon blue-icon">!</span><div class="stat-meta">STOK MENIPIS</div><strong id="lowStockTotal">0 produk</strong><small>Stok kurang dari 10</small></article></div>
+          <article class="panel inventory-panel"><div class="panel-heading"><div><span class="section-kicker">DAFTAR INVENTARIS</span><h2>Semua produk</h2></div><label class="search-box inventory-search"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Cari produk..."></label></div><div class="table-wrap"><table><thead><tr><th>PRODUK</th><th>KATEGORI</th><th>HARGA</th><th>STOK</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-pelanggan">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HUBUNGAN PELANGGAN</div><h1>Pelanggan <span class="wave">✦</span></h1><p>Simpan kontak pelanggan dan hubungkan ke transaksi kasir.</p></div><button class="button button-primary" id="addCustomerButton">＋ Tambah pelanggan</button></div>
+          <div class="stats-row"><article class="stat-card"><span class="stat-icon gold-icon">♙</span><div class="stat-meta">PELANGGAN TERSIMPAN</div><strong id="customerCountStat">0 pelanggan</strong><small>Data pada profil ini</small></article><article class="stat-card"><span class="stat-icon blue-icon">⌑</span><div class="stat-meta">TRANSAKSI TERKAIT</div><strong id="customerTransactionStat">0 transaksi</strong><small>Pelanggan terdaftar</small></article><article class="stat-card"><span class="stat-icon green-icon">↗</span><div class="stat-meta">TOTAL BELANJA</div><strong id="customerSalesStat">Rp 0</strong><small>Nilai transaksi pelanggan</small></article><article class="stat-card"><span class="stat-icon purple-icon">◇</span><div class="stat-meta">PELANGGAN AKTIF</div><strong id="activeCustomerStat">0 orang</strong><small>Pernah bertransaksi</small></article></div>
+          <article class="panel inventory-panel"><div class="panel-heading"><div><span class="section-kicker">DAFTAR PELANGGAN</span><h2>Kontak pelanggan</h2></div><label class="search-box inventory-search"><span>⌕</span><input id="customerSearch" type="search" placeholder="Cari nama atau nomor telepon..."></label></div><div class="table-wrap"><table><thead><tr><th>NAMA</th><th>TELEPON</th><th>TRANSAKSI</th><th>TOTAL BELANJA</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-pengeluaran">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ARUS KAS KELUAR</div><h1>Pengeluaran <span class="wave">✦</span></h1><p>Catat biaya agar pendapatan bersih dihitung berdasarkan data.</p></div><button class="button button-primary" id="addExpenseButton">＋ Catat pengeluaran</button></div>
+          <div class="stats-row"><article class="stat-card"><span class="stat-icon gold-icon">−</span><div class="stat-meta">PENGELUARAN HARI INI</div><strong id="expenseTodayStat">Rp 0</strong><small>Dari catatan pengeluaran</small></article><article class="stat-card"><span class="stat-icon blue-icon">▤</span><div class="stat-meta">PENGELUARAN BULAN INI</div><strong id="expenseMonthStat">Rp 0</strong><small>Bulan berjalan</small></article><article class="stat-card"><span class="stat-icon green-icon">↗</span><div class="stat-meta">JUMLAH CATATAN</div><strong id="expenseCountStat">0 catatan</strong><small>Seluruh riwayat lokal</small></article><article class="stat-card"><span class="stat-icon purple-icon">✧</span><div class="stat-meta">SISA SETELAH BIAYA</div><strong id="expenseNetStat">Rp 0</strong><small>Penjualan − biaya tercatat</small></article></div>
+          <article class="panel report-panel"><div class="panel-heading"><div><span class="section-kicker">RIWAYAT BIAYA</span><h2>Semua pengeluaran</h2></div></div><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>KETERANGAN</th><th>KATEGORI</th><th>JUMLAH</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-laporan">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ANALITIK &amp; RIWAYAT</div><h1>Laporan <span class="wave">✦</span></h1><p>Pahami performa usaha dengan ringkasan yang mudah dibaca.</p></div><button class="button button-quiet" id="exportReport">↓ Ekspor laporan</button></div>
+          <div class="stats-row"><article class="stat-card"><span class="stat-icon gold-icon">↗</span><div class="stat-meta">PENJUALAN HARI INI</div><strong id="reportSales">Rp 0</strong><small>Dari transaksi tercatat</small></article><article class="stat-card"><span class="stat-icon blue-icon">⌑</span><div class="stat-meta">TRANSAKSI BERHASIL</div><strong id="reportTransactions">0 transaksi</strong><small>Hari ini</small></article><article class="stat-card"><span class="stat-icon green-icon">✧</span><div class="stat-meta">SISA SETELAH BIAYA</div><strong id="reportNet">Rp 0</strong><small>Penjualan − biaya tercatat</small></article><article class="stat-card"><span class="stat-icon purple-icon">▤</span><div class="stat-meta">PENGELUARAN</div><strong id="reportExpenses">Rp 0</strong><small>Hari ini</small></article></div>
+          <article class="panel report-panel"><div class="panel-heading"><div><span class="section-kicker">RIWAYAT TRANSAKSI</span><h2>Daftar transaksi</h2></div><span class="date-chip">◷ <span id="reportDate"></span></span></div><div class="table-wrap"><table><thead><tr><th>NO. TRANSAKSI</th><th>WAKTU</th><th>PELANGGAN</th><th>ITEM</th><th>PEMBAYARAN</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="reportTransactionsRows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-etalase3d" aria-labelledby="showcaseTitle">
+          <div class="showcase-hero">
+            <div class="showcase-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> MANG UJANG <span class="eyebrow-dot">·</span> SIGNATURE COLLECTION</div>
+              <h1 id="showcaseTitle">Menu lokal,<br><span class="showcase-highlight">pengalaman premium.</span></h1>
+              <p>Jelajahi pilihan Mang Ujang dalam etalase interaktif. Setiap kartu terhubung langsung ke harga dan stok katalog kasir.</p>
+              <div class="showcase-metrics"><span><strong id="showcaseItemCount">0</strong><small>MENU KATALOG</small></span><i></i><span><strong>3D</strong><small>ETALASE INTERAKTIF</small></span><i></i><span><strong>LIVE</strong><small>STOK KATALOG</small></span></div>
+              <button class="button button-primary showcase-cta" data-go="kasir"><span>Mulai transaksi</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="showcase-stage" aria-label="Menu unggulan Mang Ujang">
+              <span class="showcase-orbit showcase-orbit-outer" aria-hidden="true"></span><span class="showcase-orbit showcase-orbit-inner" aria-hidden="true"></span><span class="showcase-pedestal" aria-hidden="true"></span>
+              <article class="showcase-featured-card">
+                <span class="showcase-featured-label"><i></i> MENU UNGGULAN</span>
+                <span class="showcase-featured-emoji" id="showcaseFeaturedEmoji">🥟</span>
+                <div class="showcase-featured-copy"><span id="showcaseFeaturedCategory">Makanan</span><strong id="showcaseFeaturedName">Batagor Bandung</strong><span id="showcaseFeaturedPrice">Rp 16.000</span></div>
+                <span class="showcase-featured-number">MU · 01</span>
+              </article>
+            </div>
+          </div>
+          <div class="showcase-section-heading"><div><span class="section-kicker">PILIHAN DAPUR</span><h2>Temukan menu favoritmu</h2><p>Harga dan ketersediaan mengikuti katalog aktif.</p></div><span class="showcase-live"><i></i> SINKRON LANGSUNG</span></div>
+          <div class="showcase-grid" id="showcaseGrid" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <button class="assistant-launcher" id="assistantLauncher" aria-label="Buka chat AI Mang Ujang"><span class="assistant-orbit">✧</span><span class="assistant-badge"></span></button>
+  <section class="assistant-panel" id="assistantPanel" aria-label="Chat AI Mang Ujang" hidden>
+    <div class="assistant-head"><div class="assistant-brand"><img class="assistant-logo" src="assets/mang-ujang-logo.svg" alt=""><span><strong>Asisten AI Mang Ujang</strong><small><i></i> Siap membantu</small></span></div><button id="assistantClose" class="assistant-close" aria-label="Tutup asisten">×</button></div>
+    <div class="assistant-welcome"><span class="assistant-glow">✧</span><strong>Halo, <span id="assistantWelcomeName">Kasir</span>!</strong><p>Ada yang bisa saya bantu di Mang Ujang?</p></div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-message assistant-message">Hai! Aku Asisten AI Mang Ujang. Aku bisa bantu cek pesanan, cari menu, informasi cuaca Padaherang, atau lokasi toko.</div></div>
+    <div class="quick-prompts"><button data-prompt="Berapa total belanja saya?">Total pesanan?</button><button data-prompt="Tampilkan menu tersedia">Menu tersedia</button><button data-prompt="Tunjukkan Google Maps toko dan cuacanya">Lokasi &amp; cuaca</button></div>
+    <form class="chat-form" id="chatForm"><button type="button" class="mic-button" id="micButton" aria-label="Mulai bicara" title="Gunakan perintah suara">♩</button><input id="chatInput" autocomplete="off" placeholder="Tulis pesan..." aria-label="Pesan untuk Asisten AI Mang Ujang"><button class="send-button" aria-label="Kirim pesan">↑</button></form>
+    <div class="assistant-footnote">Asisten lokal · suara memerlukan izin mikrofon browser</div>
+  </section>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="paymentModal" hidden>
+    <section class="modal-card payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
+      <div class="modal-emblem">✧</div><span class="section-kicker">LANGKAH TERAKHIR</span><h2 id="paymentTitle">Selesaikan pembayaran</h2><p class="modal-subtitle">Pilih metode pembayaran pelanggan.</p>
+      <div class="payment-methods"><button class="payment-method selected" data-method="Tunai"><span>▣</span><strong>Tunai</strong><small>Bayar langsung</small></button><button class="payment-method" data-method="QRIS"><span>⌗</span><strong>QRIS</strong><small>Scan &amp; bayar</small></button><button class="payment-method" data-method="Transfer Bank"><span>▤</span><strong>Transfer bank</strong><small>Virtual account</small></button></div>
+      <label class="payment-confirm" id="manualPaymentConfirm" hidden><input id="paymentReceivedConfirm" type="checkbox"> Saya sudah memastikan pembayaran diterima</label>
+      <div class="payment-total-row"><span>Total pembayaran</span><strong id="modalTotal">Rp 0</strong></div>
+      <label class="cash-label" id="cashLabel">Uang diterima pelanggan<input id="cashInput" inputmode="numeric" placeholder="Contoh: 50.000" autocomplete="off"></label>
+      <div class="change-line" id="changeLine"><span>Kembalian</span><strong id="changeAmount">Rp 0</strong></div>
+      <button class="button button-primary finish-button" id="finishPayment">Selesaikan pembayaran <span>→</span></button>
+      <p class="payment-secure">QRIS/transfer harus diverifikasi kasir secara manual; aplikasi tidak memproses pembayaran.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop receipt-backdrop" id="receiptModal" hidden>
+    <section class="receipt-success" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <button class="modal-close" data-close-receipt aria-label="Tutup">×</button><div class="success-mark"><span>✓</span></div><span class="section-kicker">PEMBAYARAN BERHASIL</span><h2 id="receiptTitle">Transaksi selesai!</h2><p id="receiptThanks">Terima kasih sudah berbelanja di Batagor &amp; Siomay Bandung Mang Ujang Padaherang.</p>
+      <div class="receipt-paper" id="receiptPaper"></div>
+      <div class="receipt-actions"><button class="button button-quiet" id="downloadReceipt">↓ Unduh struk</button><button class="button button-primary" id="printReceipt">⌑ Cetak / Simpan PDF</button></div>
+      <button class="start-another" id="startAnother">Mulai transaksi baru <span>→</span></button>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button class="modal-close" data-close-product aria-label="Tutup">×</button>
+      <div class="modal-emblem">◇</div><span class="section-kicker">INVENTARIS TOKO</span><h2 id="productModalTitle">Tambah produk</h2><p class="modal-subtitle" id="productModalSubtitle">Masukkan detail produk baru ke katalog.</p>
+      <form id="productForm" class="product-form">
+        <label>Nama produk<input id="newProductName" required maxlength="50" placeholder="Contoh: Nasi Goreng Spesial"></label>
+        <label>Kategori<select id="newProductCategory"><option>Makanan</option><option>Minuman</option><option>Camilan</option></select></label>
+        <div class="product-image-field"><label for="productImageFile">Foto produk <span class="optional-label">JPG, PNG, atau WebP · maks. 4 MB</span></label><div class="product-image-picker"><span class="product-image-preview" id="productImagePreview">📦</span><label class="product-image-choose">Pilih foto<input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label></div><label class="remove-product-image" id="removeProductImageLabel" hidden><input id="removeProductImage" type="checkbox"> Hapus foto produk saat ini</label><small class="product-image-status" id="productImageStatus">Foto disimpan bersama data produk.</small></div>
+        <div class="product-form-row"><label>Harga (Rp)<input id="newProductPrice" required inputmode="numeric" min="1" step="1" type="number" placeholder="15000"></label><label><span id="productStockLabel">Stok awal</span><input id="newProductStock" required inputmode="numeric" min="0" step="1" type="number" placeholder="20"></label></div>
+        <button class="button button-primary finish-button" type="submit">Simpan produk <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="stockModal" hidden>
+    <section class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+      <button class="modal-close" data-close-stock aria-label="Tutup">×</button>
+      <div class="modal-emblem">▤</div><span class="section-kicker">KONTROL PERSEDIAAN</span><h2 id="stockModalTitle">Atur stok produk</h2><p class="modal-subtitle" id="stockProductName">Pilih tindakan stok.</p>
+      <form class="product-form" id="stockForm">
+        <div class="stock-current-card"><span>Stok saat ini</span><strong id="stockCurrentValue">0 item</strong></div>
+        <label>Tindakan stok<select id="stockAction"><option value="in">Stok masuk — tambah persediaan</option><option value="out">Stok keluar — kurangi persediaan</option><option value="set">Koreksi — atur jumlah aktual</option></select></label>
+        <label id="stockQuantityLabel">Jumlah stok masuk<input id="stockQuantityInput" type="number" inputmode="numeric" min="1" step="1" required placeholder="Contoh: 10"></label>
+        <p class="stock-preview" id="stockPreview" aria-live="polite">Stok setelah perubahan: 0 item</p>
+        <button class="button button-primary finish-button" type="submit">Simpan perubahan stok <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="customerModal" hidden>
+    <section class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+      <button class="modal-close" data-close-customer aria-label="Tutup">×</button>
+      <div class="modal-emblem">♙</div><span class="section-kicker">DATA PELANGGAN</span><h2 id="customerModalTitle">Tambah pelanggan</h2><p class="modal-subtitle" id="customerModalSubtitle">Simpan nama dan nomor telepon untuk transaksi berikutnya.</p>
+      <form class="product-form" id="customerForm">
+        <label>Nama pelanggan<input id="customerNameInput" required maxlength="80" placeholder="Contoh: Budi Santoso"></label>
+        <label>Nomor telepon (opsional)<input id="customerPhoneInput" type="tel" maxlength="30" placeholder="08xxxxxxxxxx"></label>
+        <button class="button button-primary finish-button" type="submit">Simpan pelanggan <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="expenseModal" hidden>
+    <section class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+      <button class="modal-close" data-close-expense aria-label="Tutup">×</button>
+      <div class="modal-emblem">−</div><span class="section-kicker">CATATAN KEUANGAN</span><h2 id="expenseModalTitle">Catat pengeluaran</h2><p class="modal-subtitle">Masukkan biaya yang benar-benar dibayarkan.</p>
+      <form class="product-form" id="expenseForm">
+        <label>Keterangan<input id="expenseNameInput" required maxlength="80" placeholder="Contoh: Belanja bahan baku"></label>
+        <label>Kategori<select id="expenseCategoryInput"><option>Belanja stok</option><option>Operasional</option><option>Transportasi</option><option>Gaji</option><option>Lainnya</option></select></label>
+        <div class="product-form-row"><label>Jumlah (Rp)<input id="expenseAmountInput" required inputmode="numeric" min="1" type="number" step="1" placeholder="50000"></label><label>Tanggal<input id="expenseDateInput" required type="date"></label></div>
+        <button class="button button-primary finish-button" type="submit">Simpan pengeluaran <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop account-backdrop" id="accountModal" hidden>
+    <section class="modal-card account-modal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <button class="modal-close" data-close-account aria-label="Tutup">×</button>
+      <div class="modal-emblem">♙</div><span class="section-kicker">AKUN ADMIN</span><h2 id="accountModalTitle">Masuk ke Admin Kasir</h2>
+      <div class="account-identity"><span class="account-avatar" id="modalAccountAvatar">A</span><span><strong id="modalAccountName">Mode lokal</strong><small id="modalAccountEmail">Data tersimpan di browser ini</small></span></div>
+      <p class="account-note" id="accountSetupNote">Masuk dengan akun admin yang sudah dibuat pemilik toko.</p>
+      <form class="account-form" id="emailPasswordForm">
+        <label>Email<input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com"></label>
+        <label>Kata sandi<input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Minimal 8 karakter"></label>
+        <label id="authPasswordConfirmLabel" hidden>Ulangi kata sandi<input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled></label>
+        <button class="button button-primary account-submit" id="emailPasswordSubmit" type="submit">Masuk</button>
+      </form>
+      <button class="local-account-reset" id="resetFirebasePasswordButton" type="button">Lupa kata sandi? Kirim tautan reset</button>
+      <button class="local-account-reset" id="resetLocalAccountButton" type="button" hidden>Lupa kata sandi? Atur ulang akun lokal</button>
+      <section class="account-security-settings" id="accountSecuritySettings" hidden>
+        <form class="account-form account-change-form" id="emailChangeForm"><span class="section-kicker">GANTI EMAIL ADMIN</span><label>Kata sandi saat ini<input id="emailChangePassword" type="password" autocomplete="current-password" required minlength="8"></label><label>Email baru<input id="newAdminEmail" type="email" autocomplete="email" required maxlength="254" placeholder="admin@toko.com"></label><button class="button button-quiet account-submit" id="changeEmailButton" type="submit">Kirim verifikasi email</button></form>
+        <form class="account-form account-change-form" id="passwordChangeForm"><span class="section-kicker">GANTI KATA SANDI</span><label>Kata sandi saat ini<input id="passwordChangeCurrent" type="password" autocomplete="current-password" required minlength="8"></label><label>Kata sandi baru<input id="newAdminPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><label>Ulangi kata sandi baru<input id="confirmAdminPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><button class="button button-quiet account-submit" id="changePasswordButton" type="submit">Perbarui kata sandi</button></form>
+      </section>
+      <div class="account-actions"><button class="button button-quiet signout-button" id="signOutButton" type="button" hidden>Keluar dari akun admin</button></div>
+      <p class="account-sync-status" id="accountSyncStatus">Mode lokal — belum tersinkron.</p>
+    </section>
+  </div>
+  <div class="auth-gate" id="authGate">
+    <section class="auth-gate-card" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+      <span class="brand-mark auth-brand-mark"><img src="assets/mang-ujang-logo.svg" alt=""></span>
+      <span class="section-kicker">MANG UJANG · DIGITAL STORE</span><h1 id="authGateTitle">Selamat datang</h1>
+      <p id="authGateMessage">Pilih cara melanjutkan.</p>
+      <button class="button button-primary auth-gate-button" id="authGateSignIn">Masuk sebagai admin</button>
+      <button class="button button-quiet auth-gate-button customer-gate-button" id="customerModeButton">Jelajahi menu sebagai pembeli <span>→</span></button>
+      <small id="authGateNote">Akses admin memerlukan akun yang dibuat khusus oleh pemilik toko.</small>
+    </section>
+  </div>
+  <main class="customer-store" id="customerStore" hidden>
+    <header class="customer-store-header">
+      <a class="brand" href="#" aria-label="Mang Ujang beranda"><span class="brand-mark"><img src="assets/mang-ujang-logo.svg" alt=""></span><span class="brand-copy"><strong>MANG <span>UJANG</span></strong><small>MENU &amp; PESANAN</small><span class="customer-date-time"><span id="customerTodayLabel"></span><strong id="customerClockLabel">--:--:--</strong></span></span></a>
+      <div class="customer-header-actions"><span class="customer-open-status"><i></i> Menerima pesanan</span><button class="button button-quiet" id="customerBackToGate" type="button">Menu utama</button></div>
+    </header>
+    <div class="customer-store-content">
+      <section class="customer-hero"><div><span class="eyebrow"><span class="eyebrow-line"></span> BATAGOR &amp; SIOMAY BANDUNG · PADAHERANG</span><h1>Rasa hangat,<br><span>langsung dari dapur.</span></h1><p>Pilih menu favoritmu. Pesanan akan dikonfirmasi oleh admin Mang Ujang sebelum diproses.</p><div class="customer-hero-note"><span class="live-dot"></span> Pesanan dikirim ke toko untuk dikonfirmasi</div></div><div class="customer-hero-art" aria-hidden="true"><span>🥟</span><i></i><b>PADAHERANG · JAWA BARAT</b></div></section>
+      <div class="customer-menu-layout">
+        <section class="customer-catalog panel">
+          <div class="panel-heading"><div><span class="section-kicker">MENU KAMI</span><h2>Pilih yang kamu suka</h2></div><div class="customer-catalog-actions"><span class="customer-admin-hint" id="customerAdminHint">Masuk admin untuk mengelola menu</span><span class="customer-catalog-count" id="customerCatalogCount">Memuat menu...</span><button class="button button-quiet customer-add-product" id="customerAddProductButton" type="button" hidden>+ Tambah menu</button></div></div>
+          <label class="search-box customer-menu-search"><span>⌕</span><input id="customerProductSearch" type="search" placeholder="Cari menu..." autocomplete="off"></label>
+          <div class="category-tabs" id="customerCategoryTabs" aria-label="Kategori menu"></div>
+          <div class="customer-product-grid" id="customerProductGrid"><div class="no-products">Menghubungkan ke katalog toko...</div></div>
+        </section>
+        <aside class="customer-order panel">
+          <div class="order-heading"><div><span class="section-kicker">KERANJANG</span><h2>Pesananmu <span class="order-count" id="customerCartCount">0</span></h2></div><button class="clear-cart" id="clearCustomerCart" type="button" aria-label="Kosongkan pesanan">⌫</button></div>
+          <div class="customer-cart-items" id="customerCartItems"><div class="empty-cart"><span class="empty-cart-icon">⌑</span><strong>Belum ada pilihan</strong><small>Pilih menu untuk mulai memesan</small></div></div>
+          <div class="customer-order-total"><span>Perkiraan total</span><strong id="customerOrderTotal">Rp 0</strong><small>Belum termasuk biaya antar. Pembayaran dikonfirmasi langsung dengan toko.</small></div>
+          <form class="customer-checkout-form" id="customerOrderForm">
+            <label>Nama kamu<input id="customerOrderName" required maxlength="80" autocomplete="name" placeholder="Nama pemesan"></label>
+            <label>Nomor WhatsApp<input id="customerOrderPhone" required type="tel" maxlength="30" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+            <label>Catatan untuk toko <span class="optional-label">Opsional</span><textarea id="customerOrderNotes" maxlength="300" rows="2" placeholder="Contoh: tidak pedas"></textarea></label>
+            <button class="button button-primary customer-submit-order" id="customerSubmitOrder" type="submit" disabled>Kirim pesanan untuk konfirmasi <span>→</span></button>
+            <p class="customer-order-disclaimer" id="customerOrderDisclaimer">WhatsApp akan terbuka dengan detail pesanan. Periksa lalu tekan Kirim untuk mengirimkannya ke toko.</p>
+          </form>
+        </aside>
+      </div>
+      <section class="customer-location-grid" aria-label="Informasi lokasi dan cuaca Mang Ujang">
+        <article class="panel weather-panel" aria-labelledby="customerWeatherTitle">
+          <div class="weather-heading"><div><span class="section-kicker">CUACA LOKASI TOKO</span><h2 id="customerWeatherTitle">Prakiraan cuaca Padaherang</h2></div><button class="weather-refresh" id="customerWeatherRefresh" type="button">↻ Perbarui</button></div>
+          <div class="weather-content">
+            <div class="weather-place"><span class="weather-place-icon">⌖</span><span><strong>Desa Padaherang</strong><small>Kecamatan Padaherang, Kabupaten Pangandaran, Jawa Barat</small></span></div>
+            <div class="weather-current"><span class="weather-icon" id="customerWeatherIcon" aria-hidden="true">⛅</span><span><strong id="customerWeatherTemperature">--°C</strong><small id="customerWeatherCondition" aria-live="polite">Memuat prakiraan cuaca...</small><small id="customerWeatherForecastTime">Waktu prakiraan akan ditampilkan di sini.</small></span></div>
+            <div class="weather-measures">
+              <div><span>Kelembapan</span><strong id="customerWeatherHumidity">—</strong></div>
+              <div><span>Kecepatan angin</span><strong id="customerWeatherWind">—</strong></div>
+              <div><span>Arah angin</span><strong id="customerWeatherWindDirection">—</strong></div>
+              <div><span>Tutupan awan</span><strong id="customerWeatherCloudCover">—</strong></div>
+            </div>
+          </div>
+          <div class="weather-footer"><small id="customerWeatherUpdated">Prakiraan dimuat dari layanan BMKG.</small><a href="https://www.bmkg.go.id/data/prakiraan-cuaca" target="_blank" rel="noopener noreferrer">Sumber prakiraan: BMKG ↗</a></div>
+        </article>
+        <article class="panel map-panel" aria-labelledby="customerStoreMapTitle">
+          <div class="map-heading"><div><span class="section-kicker">ARAH KE TOKO</span><h2 id="customerStoreMapTitle">Google Maps Mang Ujang</h2><p>Padaherang · titik peta yang dibagikan</p></div><span class="map-heading-icon" aria-hidden="true">⌖</span></div>
+          <div class="map-frame"><iframe title="Google Maps Mang Ujang — area Padaherang" src="https://maps.google.com/maps?q=-7.5474042%2C108.6737695&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="map-frame-link" href="https://www.google.com/maps/@-7.5474042,108.6737695,14z" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
+          <div class="map-details"><small>Pin mengikuti tautan peta yang dibagikan dan belum dipastikan sebagai alamat persis toko.</small><div class="map-actions"><a class="map-open-link" href="https://www.google.com/maps/@-7.5474042,108.6737695,14z" target="_blank" rel="noopener noreferrer">Lihat peta ↗</a><a class="map-open-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=-7.5474042%2C108.6737695" target="_blank" rel="noopener noreferrer">Petunjuk arah ↗</a></div></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script type="module" src="account-auth.js"></script>
+</body>
+</html>
